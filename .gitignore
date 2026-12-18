@@ -57,3 +57,5 @@ indexes/
 *.pkl
 *.pickle
 *.csv.gz
+
+*.sh
