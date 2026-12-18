@@ -49,3 +49,11 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# Data and indexes
+indexes/
+*.parquet
+*.bin
+*.pkl
+*.pickle
+*.csv.gz

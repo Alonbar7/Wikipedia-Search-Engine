@@ -1,4 +1,7 @@
 import re
+from functools import lru_cache
+
+from nltk.stem.porter import PorterStemmer
 
 RE_WORD = re.compile(r"""[\#\@\w](['\-]?\w){2,24}""", re.UNICODE)
 
@@ -39,3 +42,16 @@ def tokenize(text):
         for match in RE_WORD.finditer(text.lower())
         if match.group() not in STOP_WORDS
     ]
+
+
+_stemmer = PorterStemmer()
+
+# Stemming is slow and the same words repeat a lot, so cache the stems. The cache
+# is bounded so a worker's memory stays small on the full corpus.
+@lru_cache(maxsize=2**18)
+def _stem(token):
+    return _stemmer.stem(token)
+
+def tokenize_stemmed(text):
+    """Porter stems of tokenize(text), in the same order."""
+    return [_stem(token) for token in tokenize(text)]
